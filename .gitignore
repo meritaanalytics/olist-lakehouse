@@ -1,0 +1,18 @@
+# data and run artefacts
+data/raw/*
+!data/raw/.gitkeep
+data/*.duckdb
+data/exports/
+mlruns/
+mlflow.db
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+ 
+# MLflow local server files
+mlartifacts/
+mlflow.db
+mlruns/
+*.db
+ 

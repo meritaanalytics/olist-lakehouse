@@ -1,0 +1,70 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Run the whole pipeline",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/local/run_pipeline.py",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+    },
+    {
+      "name": "2. Data steps only (bronze, silver, gold)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/local/run_pipeline.py",
+      "args": [
+        "--steps",
+        "bronze,silver,gold,export"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+    },
+    {
+      "name": "3. Models only (late delivery + segments)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/local/run_pipeline.py",
+      "args": [
+        "--steps",
+        "ml,segment"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+    },
+    {
+      "name": "4. Run the tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-q",
+        "tests"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+    },
+    {
+      "name": "5. Make sample data (no Kaggle files needed)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/make_sample_data.py",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+    },
+    {
+      "name": "6. Open the MLflow experiments page",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mlflow",
+      "args": [
+        "ui",
+        "--backend-store-uri",
+        "sqlite:///mlflow.db"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+    }
+  ]
+}
